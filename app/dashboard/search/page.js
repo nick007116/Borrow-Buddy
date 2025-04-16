@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { Suspense, useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
@@ -9,7 +9,8 @@ import { collection, getDocs } from 'firebase/firestore';
 import { db, auth } from '../../utils/firebase';
 import { getDatabase, ref as dbRef, set, get } from 'firebase/database';
 
-export default function SearchPage() {
+// Create a client component that uses the search params
+function SearchContent() {
   const searchParams = useSearchParams();
   const query = searchParams.get('query') || '';
   const router = useRouter();
@@ -293,5 +294,14 @@ export default function SearchPage() {
         </div>
       )}
     </div>
+  );
+}
+
+// Main page component
+export default function SearchPage() {
+  return (
+    <Suspense fallback={<div>Loading search results...</div>}>
+      <SearchContent />
+    </Suspense>
   );
 }
