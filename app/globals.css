@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Body styles */
+body {
+  @apply bg-gray-900 text-gray-100 transition-colors duration-300;
+}
+
+/* Button styles using Tailwind’s @apply */
+.button-primary {
+  @apply px-6 py-3 rounded-lg font-medium transition-all duration-200 ease-in-out bg-gradient-to-r from-indigo-600 to-purple-600 shadow;
+}
+.button-primary:hover {
+  @apply brightness-110 -translate-y-0.5;
+}
+
+/* Custom scrollbar for dark mode */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #1F2937; /* Tailwind gray-800 */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #374151; /* Tailwind gray-700 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #4B5563; /* Tailwind gray-600 */
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.1); }
+}
